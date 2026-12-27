@@ -166,6 +166,19 @@ func (e *Enterprise) EquipmentsNotPurchased() []EquipmentInfo {
 	return result
 }
 
+// Метод для проверки, приобретено ли всё оборудование
+func (e *Enterprise) AllEquipmentPurchased() bool {
+	e.mtx.Lock()
+	defer e.mtx.Unlock()
+
+	for _, equipment := range e.equipments {
+		if !equipment.purchased {
+			return false
+		}
+	}
+	return true
+}
+
 // Метод для найма шахтёра
 func (e *Enterprise) HireMiner(minerType MinerType) (*Miner, error) {
 	e.mtx.Lock()

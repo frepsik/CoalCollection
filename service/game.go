@@ -60,6 +60,9 @@ func (g *Game) Shutdown() error {
 	if g.gameState != gameRunning {
 		return ErrGameCannotFinish
 	}
+	if !g.enterprise.AllEquipmentPurchased() {
+		return ErrGameCannotFinishAllEquipmentsNotBuy
+	}
 	g.gameState = gameFinished
 
 	//Фиксируем окончание игры сначала, то есть тот момент, когда пользователь подал сигнал на завершение

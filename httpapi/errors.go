@@ -33,6 +33,7 @@ func statusCodeFromError(err error) int {
 		errors.Is(err, service.ErrGameCannotFinish),
 		errors.Is(err, service.ErrGameIsNotRunning),
 		errors.Is(err, service.ErrGameIsNotStart),
+		errors.Is(err, service.ErrGameCannotFinishAllEquipmentsNotBuy),
 		errors.Is(err, domain.ErrEnterpriseNotEnoughCoal),
 		errors.Is(err, domain.ErrEquipmentAlreadyPurchased):
 

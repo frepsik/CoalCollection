@@ -39,7 +39,6 @@ func newMinerInfo(
 	}
 }
 
-// Структура под вывод данных в Json
 type MinerTypeInfo struct {
 	TypeName   MinerTypeName
 	Name       string
